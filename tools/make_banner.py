@@ -15,7 +15,7 @@ from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTCollection, TTFont
+from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -25,13 +25,11 @@ CELL = 5
 GW, GH = W // CELL, H // CELL
 
 GEORGIA = "/System/Library/Fonts/Supplemental/Georgia.ttf"
-HELVETICA_NEUE = "/System/Library/Fonts/HelveticaNeue.ttc"
 
 # --------------------------------------------------------------------------- palettes
 
 LIGHT = dict(
-    bg="#f6f3eb", dust="#c9cfbf", eyebrow="#58694f", title="#a45940", name="#5f6a5b",
-    slash="#afb4a6", rule="#58694f",
+    bg="#f6f3eb", dust="#c9cfbf", title="#a45940",
     wall="#f3e4d1", wall_edge="#ead6be",
     cap="#efe4cf", cap_hl="#faf3e4", cap_dk="#cdb898",
     frame="#e8d8bb", frame_dk="#c9b08a", blind="#dccdb4", mullion="#b9a27f",
@@ -59,8 +57,7 @@ LIGHT = dict(
 )
 
 DARK = dict(
-    bg="#171c19", dust="#323b35", eyebrow="#9fb293", title="#e08f6d", name="#c3c8b8",
-    slash="#5d6658", rule="#9fb293",
+    bg="#171c19", dust="#323b35", title="#e08f6d",
     wall="#2f2b2d", wall_edge="#262325",
     cap="#4a403a", cap_hl="#5b4f46", cap_dk="#342d29",
     frame="#433a35", frame_dk="#2f2926", blind="#3b3430", mullion="#2b2522",
@@ -429,16 +426,13 @@ def text_path(font: TTFont, text: str, x: float, y: float, size: float, tracking
 
 def build(p: dict, night: bool) -> str:
     georgia = TTFont(GEORGIA)
-    coll = TTCollection(HELVETICA_NEUE)
-    neue_medium = next(f for f in coll.fonts if f["name"].getDebugName(4) == "Helvetica Neue Medium")
 
     g = Grid()
     scene(g, p, night)
     dust(g, p)
 
     x0 = 76
-    eyebrow, _ = text_path(neue_medium, "PYTHON BACKEND DEVELOPER", x0 + 42, 159, 17, tracking=0.12)
-    title, _ = text_path(georgia, "Curunir", x0 - 5, 253, 104, tracking=-0.03)
+    title, _ = text_path(georgia, "Curunir", x0 - 5, 236, 104, tracking=-0.03)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Curunir — Python backend developer. A pixel-art desk by the window{' at night' if night else ' in the morning'}.">
 <rect width="{W}" height="{H}" rx="14" fill="{p['bg']}"/>
@@ -446,9 +440,7 @@ def build(p: dict, night: bool) -> str:
 <g transform="translate(0 {CELL * 2})">
 {g.to_svg()}
 </g>
-<rect x="{x0}" y="151" width="30" height="2" fill="{p['rule']}"/>
 </g>
-<path fill="{p['eyebrow']}" d="{eyebrow}"/>
 <path fill="{p['title']}" d="{title}"/>
 </svg>
 """

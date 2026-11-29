@@ -1,5 +1,7 @@
 # Hi there 👨🏼‍💻
 
+**Python Backend Developer**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/curunir-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/curunir-banner-light.svg">
